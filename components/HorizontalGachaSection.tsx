@@ -3,6 +3,7 @@
 import { useState, useEffect, useRef, useCallback } from 'react';
 import { GachaCard, type GachaItem as Gacha } from '@/components/ui/GachaCard';
 import { useIsMobile } from '@/hooks/useIsMobile';
+import { FictionalNotice } from '@/components/FictionalNotice';
 
 interface Props {
   title: string;
@@ -67,8 +68,9 @@ export function HorizontalGachaSection({ title, color, apiUrl, scrollId, showRan
   return (
     <div style={{ marginLeft: isMobile ? 0 : 16, marginRight: isMobile ? 0 : 16 }}>
       {/* ヘッダー（簡素な黒文字タイトル）。モバイルは外側marginを外したので paddingLeft に 16 を足してタイトル位置を維持 */}
-      <div style={{ paddingTop: isMobile ? 12 : 16, paddingBottom: isMobile ? 6 : 8, paddingLeft: isMobile ? 20 : 8 }}>
-        <p style={{ fontSize: isMobile ? 15 : 18, fontWeight: 700, color: '#111', margin: 0, letterSpacing: '-0.01em' }}>{title}</p>
+      <div style={{ paddingTop: isMobile ? 12 : 16, paddingBottom: isMobile ? 6 : 8, paddingLeft: isMobile ? 20 : 8, paddingRight: isMobile ? 16 : 8, display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'baseline', gap: isMobile ? 2 : 8 }}>
+        <p style={{ fontSize: isMobile ? 15 : 18, fontWeight: 700, color: '#111', margin: 0, letterSpacing: '-0.01em', flexShrink: 0 }}>{title}</p>
+        <FictionalNotice isMobile={isMobile} />
       </div>
 
       {/* 横スクロールグリッド（スクロールバーは常に非表示・スワイプ/矢印で操作） */}

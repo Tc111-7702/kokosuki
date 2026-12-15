@@ -1,7 +1,7 @@
 import type { SpotDetail } from '@/components/SpotDetailSheet';
 
-/** 位置情報が取れないときの初期地点（大阪・梅田周辺）。 */
-export const MAP_DEFAULT_CENTER = { lng: 135.4959, lat: 34.7025 };
+/** 位置情報が取れないときの初期地点（東京・東京駅周辺）。 */
+export const MAP_DEFAULT_CENTER = { lng: 139.7671, lat: 35.6812 };
 
 // ─── 都道府県庁所在地 ────────────────────────────────────────────────────────
 

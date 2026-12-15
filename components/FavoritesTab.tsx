@@ -130,10 +130,17 @@ export function FavoritesTab({
   return (
     <div className="flex flex-col flex-1 min-h-0">
       {/* ヘッダー行 */}
-      <div className="flex items-center justify-between px-4 py-3">
-        <span style={{ fontSize: 13, fontWeight: 700, color: '#555' }}>
-          {hideEnded ? `${editable ? '引きたいもの' : 'お気に入り'} ${countLabel}` : countLabel}
-        </span>
+      <div className="flex justify-between px-4 py-3" style={{ alignItems: isMobile ? 'flex-start' : 'center' }}>
+        <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'baseline', gap: isMobile ? 2 : 8, minWidth: 0 }}>
+          <span style={{ fontSize: 13, fontWeight: 700, color: '#555', whiteSpace: 'nowrap' }}>
+            {hideEnded ? `${editable ? '引きたいもの' : 'お気に入り'} ${countLabel}` : countLabel}
+          </span>
+          {hideEnded && editable && (
+            <span style={{ color: '#DC2626', fontSize: isMobile ? 11 : 12, fontWeight: 600, lineHeight: 1.3, whiteSpace: 'nowrap' }}>
+              {isMobile ? '表示されているのはすべて架空の商品です' : '※表示されているのはすべて架空の商品です'}
+            </span>
+          )}
+        </div>
         {editable && !loading && visible.length > 0 && (
           <button
             onClick={() => setEditing(e => !e)}

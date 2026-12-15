@@ -6,6 +6,7 @@ import { getThemeSnapshot, subscribeTheme } from '@/lib/appThemeStore';
 import { useIsMobile } from '@/hooks/useIsMobile';
 import { DESKTOP_PAGE_NAV_WIDTH } from '@/lib/layout';
 import { PopularIpTagList } from '@/components/PopularIpTagList';
+import { FictionalNotice } from '@/components/FictionalNotice';
 
 const MOBILE_BREAKPOINT = 768;
 const MOBILE_BOTTOM_NAV_HEIGHT = 64;
@@ -487,6 +488,10 @@ export default function FilterDrawer({
               </div>
               <div className="filter-drawer-header-subtitle text-[12px]">
                 {selectedInActive}/{visibleActiveGacha.length}件選択中
+              </div>
+              {/* 架空データの注意書き（選択中件数の直下） */}
+              <div style={{ marginTop: 2 }}>
+                <FictionalNotice isMobile={isMobile} />
               </div>
             </div>
             <button type="button" onClick={onClose} className="filter-drawer-header-btn p-1">

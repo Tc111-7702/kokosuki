@@ -6,6 +6,7 @@ import { Heart } from 'lucide-react';
 import { GachaCard } from '@/components/ui/GachaCard';
 import type { GachaItem } from '@/components/ui/GachaCard';
 import { useIsMobile } from '@/hooks/useIsMobile';
+import { FictionalNotice } from '@/components/FictionalNotice';
 
 interface Group {
   ipName: string;
@@ -63,9 +64,11 @@ export function OshiNewSection() {
       {/* セクションヘッダー（簡素な黒文字タイトル・スクロール時は固定） */}
       <div style={{
         position: 'sticky', top: 0, zIndex: 10, background: '#FFFFFF',
-        padding: `${isMobile ? 12 : 16}px 0 ${isMobile ? 6 : 8}px ${isMobile ? 20 : 24}px`,
+        padding: `${isMobile ? 12 : 16}px ${isMobile ? 16 : 24}px ${isMobile ? 6 : 8}px ${isMobile ? 20 : 24}px`,
+        display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'baseline', gap: isMobile ? 2 : 8,
       }}>
-        <p style={{ fontSize: isMobile ? 15 : 18, fontWeight: 700, color: '#111', margin: 0, letterSpacing: '-0.01em' }}>あなたへのおすすめ</p>
+        <p style={{ fontSize: isMobile ? 15 : 18, fontWeight: 700, color: '#111', margin: 0, letterSpacing: '-0.01em', flexShrink: 0 }}>あなたへのおすすめ</p>
+        <FictionalNotice isMobile={isMobile} />
       </div>
 
       {/* IP別セクション（モバイルは左右marginを除去して横スクロールを画面端まで見切れさせる。
