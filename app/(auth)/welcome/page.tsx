@@ -30,8 +30,8 @@ export default function WelcomePage() {
   };
 
   return (
-    <div className={`${loginDisplayFont.className} flex flex-col items-center min-h-[100dvh] bg-white px-6 py-10`}>
-      <div className="w-full max-w-[360px] md:max-w-[400px] flex flex-col items-center flex-1 justify-center">
+    <div className={`${loginDisplayFont.className} flex flex-col items-center min-h-[100dvh] bg-white px-5 py-10 md:px-6`}>
+      <div className="w-full max-w-[380px] md:max-w-[400px] flex flex-col items-center flex-1 justify-center">
         <KokosukiLogo width={240} />
 
         <h1 className="mt-6 text-center text-[20px] font-black" style={{ color: '#111' }}>
@@ -76,8 +76,8 @@ export default function WelcomePage() {
           )}
         </div>
 
-        <p className="mt-8 text-center text-[11px] leading-relaxed" style={{ color: '#AAA' }}>
-          ※ 本サービスはポートフォリオ用のデモです。表示されている商品・店舗はすべて架空のものです。
+        <p className="mt-8 max-w-[280px] text-left text-[11px] leading-relaxed" style={{ color: '#AAA' }}>
+          ※ 本サービスはポートフォリオ用のデモです。表示されている商品・店舗はすべて架空のものです
         </p>
       </div>
     </div>
