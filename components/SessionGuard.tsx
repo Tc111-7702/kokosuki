@@ -10,16 +10,16 @@ const PUBLIC_APP_PATHS = ['/settings/terms', '/settings/privacy'];
 
 // (app) 配下の全ページ共通のセッションガード。
 // サーバー側のセッションが失われたら（BAN でのセッション削除・期限切れ・別端末でのログアウト等）
-// /login へ誘導する。
+// /welcome（入口の選択ページ）へ誘導する。
 //
 // 方針: 固定ポーリングはせず、
 //   1) マウント時・タブ表示復帰(visibilitychange/focus)時に /api/me で確認
 //   2) 通常のAPI呼び出しが 401 を返したら、その場でセッション無効とみなす（実トラフィックに便乗）
 // のイベント駆動で検知する。
 //
-// 注意: proxy.ts はセッションCookieの「有無」だけでログイン判定し、Cookie があると /login を
-// /home へ跳ね返す。そのため単に /login へ遷移するだけでは戻される。
-// ここでは signOut() で Cookie を破棄してから、フルナビゲーションで /login へ遷移する。
+// 注意: proxy.ts はセッションCookieの「有無」だけでログイン判定し、Cookie があると /welcome を
+// /home へ跳ね返す。そのため単に /welcome へ遷移するだけでは戻される。
+// ここでは signOut() で Cookie を破棄してから、フルナビゲーションで /welcome へ遷移する。
 export function SessionGuard() {
   const pathname = usePathname();
   const isPublic = PUBLIC_APP_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
@@ -28,13 +28,13 @@ export function SessionGuard() {
     if (isPublic) return; // 公開ページ（利用規約・プライバシー）では認証チェックしない
     let redirecting = false;
 
-    // セッション無効時の共通処理: Cookie を消してから /login へ
+    // セッション無効時の共通処理: Cookie を消してから /welcome へ
     const handleInvalid = async () => {
       if (redirecting) return;
       redirecting = true;
       await signOutAndClearSession();
       markLoginFromLogout();
-      window.location.href = '/login';
+      window.location.href = '/welcome';
     };
 
     // /api/me は未ログインでも 200 で { user: null } を返す仕様

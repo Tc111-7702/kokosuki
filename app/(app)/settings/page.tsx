@@ -57,7 +57,7 @@ export default function SettingsPage() {
   const handleLogout = async () => {
     await signOutAndClearSession();
     markLoginFromLogout();
-    window.location.href = '/login';
+    window.location.href = '/welcome';
   };
 
   const handleDeleteAccount = async () => {
@@ -68,7 +68,7 @@ export default function SettingsPage() {
     if (res?.ok) {
       await signOutAndClearSession();
       markLoginFromLogout();
-      window.location.href = '/login';
+      window.location.href = '/welcome';
     } else {
       setDeleting(false);
       window.alert('退会に失敗しました。時間をおいて再度お試しください');

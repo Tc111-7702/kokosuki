@@ -305,11 +305,6 @@ export default function SignupIpSelectPage() {
                   <X size={14} color={clearBtnIcon} strokeWidth={2.5} />
                 </button>
               ) : null}
-              {selectedOnly ? (
-                <p className="absolute top-full left-0 mt-1.5 text-[11px] md:text-[12px] font-bold" style={{ color: '#C4483C' }}>
-                  検索を使用するには選択中のみ解除を押してください
-                </p>
-              ) : null}
             </div>
 
           <div className="w-full flex-1 min-h-0 max-md:overflow-hidden md:flex-none md:overflow-visible mt-3 md:mt-3 max-md:pb-2 flex flex-col justify-center md:h-[358px] md:shrink-0">

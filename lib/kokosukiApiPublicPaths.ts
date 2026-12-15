@@ -3,6 +3,7 @@ export function isPublicKokosukiApiPath(pathname: string, method: string): boole
   const m = method.toUpperCase();
 
   if (pathname.startsWith('/api/auth/')) return true;
+  if (pathname === '/api/demo-login') return true; // 採用担当者様デモログイン（未ログインで実行）
   if (pathname === '/api/profile/handle-available') return true;
   if (pathname === '/api/profile/reset-password') return true;
   if (pathname === '/api/gacha/signup-gachas') return true;
