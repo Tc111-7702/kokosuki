@@ -9,7 +9,7 @@ const APP_PREFIX = ['/home', '/mypage', '/map', '/feed', '/gacha', '/settings', 
 // 未ログインでも開く公開ページ（ログイン／新規登録の同意リンク）
 const PUBLIC_APP_PATHS = ['/settings/terms', '/settings/privacy'];
 // (auth) 配下のルート（ログイン済みならアプリへ）
-const AUTH_PATHS = ['/login', '/signup'];
+const AUTH_PATHS = ['/welcome', '/login', '/signup'];
 
 function handleApiAuth(request: NextRequest): NextResponse | null {
   const { pathname } = request.nextUrl;
@@ -43,9 +43,10 @@ export function proxy(request: NextRequest) {
   }
 
   // ① ルート `/` → セッションの有無で振り分け
+  //    未ログインは入口の選択ページ（一般ユーザー / 採用担当者様）へ。
   if (pathname === '/') {
     return NextResponse.redirect(
-      new URL(hasSession ? '/home' : '/login', request.url),
+      new URL(hasSession ? '/home' : '/welcome', request.url),
     );
   }
 
@@ -92,6 +93,7 @@ export function proxy(request: NextRequest) {
 export const config = {
   matcher: [
     '/',
+    '/welcome',
     '/home/:path*',
     '/mypage/:path*',
     '/map/:path*',

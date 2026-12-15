@@ -2,6 +2,8 @@
 
 import { useEffect, useState, useSyncExternalStore } from 'react';
 import { useRouter } from 'next/navigation';
+import { ChevronLeft } from 'lucide-react';
+import { useAuthBackIconColor } from '@/hooks/useAuthPrimaryButtonStyle';
 import { KokosukiLogo } from '@/components/ui/KokosukiLogo';
 import loginServiceIntro from '@/components/ui/assets/login-service-intro.png';
 import { LoginSplash } from '@/components/LoginSplash';
@@ -46,6 +48,7 @@ export default function LoginPage() {
     () => getThemeSnapshot() === 'dark',
     () => false,
   );
+  const backIconColor = useAuthBackIconColor();
 
   if (showSplash === null) {
     return <div className="min-h-screen bg-white" aria-busy="true" />;
@@ -68,7 +71,15 @@ export default function LoginPage() {
 
   return (
     <div className={`login-intro ${loginDisplayFont.className} flex flex-col items-center min-h-[100dvh] bg-white px-6 py-10 max-md:pt-10 max-md:pb-16`}>
-      <div className="w-full max-w-[360px] flex flex-col items-center flex-1 justify-center max-md:flex-none max-md:justify-start max-md:translate-y-4">
+      <div className="relative w-full max-w-[360px] flex flex-col items-center flex-1 justify-center max-md:flex-none max-md:justify-start max-md:translate-y-4">
+        <button
+          type="button"
+          onClick={() => router.push('/welcome')}
+          className="absolute top-0 left-0 -ml-1 p-1 active:opacity-60 max-md:-top-10 max-md:-left-2"
+          aria-label="戻る"
+        >
+          <ChevronLeft size={28} strokeWidth={2} color={backIconColor} />
+        </button>
         <img
           src={loginServiceIntro.src}
           alt=""
