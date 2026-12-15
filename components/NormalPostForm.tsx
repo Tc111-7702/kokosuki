@@ -178,8 +178,8 @@ function GachaSearch({ onSelect, onClear, onResolvingChange, initialQuery = '' }
           >
             <div style={{ maxHeight: 280, overflowY: 'auto' }}>
               <div className="search-suggest-section" style={{ fontSize: isMobile ? 10 : 12 }}>ガチャ・IP</div>
-              {suggestions.map((s) => (
-                <button key={`${s.type}-${s.label}`} onMouseDown={e => { e.preventDefault(); handleSelect(s.label); }}
+              {suggestions.map((s, i) => (
+                <button key={`${s.type}-${s.id ?? s.label}-${i}`} onMouseDown={e => { e.preventDefault(); handleSelect(s.label); }}
                   className="search-suggest-item flex items-center justify-between"
                   style={{ padding: isMobile ? '8px 12px' : '10px 14px' }}>
                   <span
@@ -295,7 +295,7 @@ function ItemSelector({ items, value, onChange }: {
 
 // ─── ステップヘッダー（モバイル用） ─────────────────────────────────────
 
-function StepHeader({ step }: { step: Step }) {
+function StepHeader({ step, notice }: { step: Step; notice?: string }) {
   const idx = STEPS.indexOf(step);
   const isDark = useSyncExternalStore(
     subscribeTheme,
@@ -305,10 +305,15 @@ function StepHeader({ step }: { step: Step }) {
   const stepTitleColor = isDark ? '#FFFFFF' : '#1A1A1A';
   return (
     <div style={{ marginBottom: 20 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: notice ? 4 : 8 }}>
         <span style={{ fontSize: 15, fontWeight: 700, color: stepTitleColor }}>{STEP_LABELS[step]}</span>
         <span style={{ marginLeft: 'auto', fontSize: 12, color: '#AAA' }}>{idx + 1} / {STEPS.length}</span>
       </div>
+      {notice && (
+        <p style={{ margin: '0 0 8px', color: '#DC2626', fontSize: 12, fontWeight: 600, lineHeight: 1.3 }}>
+          {notice}
+        </p>
+      )}
       <div style={{ height: 4, background: '#F0EDDF', borderRadius: 99 }}>
         <div style={{
           height: '100%', width: `${((idx + 1) / STEPS.length) * 100}%`,
@@ -483,7 +488,7 @@ function MobileForm({ onDone, onExit, initialSpotId = '', initialSpotName = '', 
     <div style={{ padding: '12px 10px', maxWidth: 480, margin: '0 auto' }}>
 
       {step === 'gacha' && card(<>
-        <StepHeader step="gacha" />
+        <StepHeader step="gacha" notice="表示されているのはすべて架空の商品です" />
         {initialSpotId ? (
           <>
             <SpotGachaPicker spotId={initialSpotId} filterGachaIds={initialFilterGachaIds} initialQuery={initialSearch}
@@ -513,7 +518,7 @@ function MobileForm({ onDone, onExit, initialSpotId = '', initialSpotName = '', 
       </>)}
 
       {step === 'spot' && card(<>
-        <StepHeader step="spot" />
+        <StepHeader step="spot" notice="表示されているのはすべて架空の店舗です" />
         {form.spotId ? (
           <div style={{ display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px', background: '#FFFBE6', borderRadius: 12, marginBottom: 4 }}>
             <span style={{ fontSize: 14, fontWeight: 700, color: '#1A1A1A', flex: 1 }}>{form.spotName}</span>
@@ -770,20 +775,27 @@ export function DesktopNormalForm({ onDone, initialSpotId = '', initialSpotName 
     } finally { setSubmitting(false); }
   };
 
-  const sec = (title: string, content: React.ReactNode, dim = false, errMsg?: string) => (
-    <section style={{
-      background: 'white', borderRadius: 16, padding: '20px 24px',
-      boxShadow: errMsg ? '0 0 0 2px #EF444488' : '0 1px 8px rgba(0,0,0,0.05)',
-      opacity: dim ? 0.4 : 1, pointerEvents: dim ? 'none' : 'auto',
-      transition: 'opacity 0.2s, box-shadow 0.2s',
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-        <p style={{ margin: 0, fontSize: 11, fontWeight: 700, color: sectionTitleColor(errMsg), letterSpacing: 1.5, textTransform: 'uppercase' }}>{title}</p>
-        {errMsg && <span style={{ fontSize: 12, color: '#EF4444', fontWeight: 600 }}>⚠ {errMsg}</span>}
-      </div>
-      {content}
-    </section>
-  );
+  const sec = (title: string, content: React.ReactNode, dim = false, errMsg?: string, notice?: string) => {
+    // 注意書き（ポートフォリオ用の架空データ注記）。この sec はデスクトップ専用フォーム内のためそのまま表示。
+    const showNotice = !!notice;
+    return (
+      <section style={{
+        background: 'white', borderRadius: 16, padding: '20px 24px',
+        boxShadow: errMsg ? '0 0 0 2px #EF444488' : '0 1px 8px rgba(0,0,0,0.05)',
+        opacity: dim ? 0.4 : 1, pointerEvents: dim ? 'none' : 'auto',
+        transition: 'opacity 0.2s, box-shadow 0.2s',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: showNotice ? 4 : 14 }}>
+          <p style={{ margin: 0, fontSize: 11, fontWeight: 700, color: sectionTitleColor(errMsg), letterSpacing: 1.5, textTransform: 'uppercase' }}>{title}</p>
+          {errMsg && <span style={{ fontSize: 12, color: '#EF4444', fontWeight: 600 }}>⚠ {errMsg}</span>}
+        </div>
+        {showNotice && (
+          <p style={{ margin: '0 0 14px', color: '#DC2626', fontSize: 12, fontWeight: 600, lineHeight: 1.3 }}>{notice}</p>
+        )}
+        {content}
+      </section>
+    );
+  };
 
   return (
     <div style={{ padding: '24px 32px', maxWidth: 1100, margin: '0 auto', display: 'flex', flexDirection: 'column', gap: 16 }}>
@@ -821,7 +833,7 @@ export function DesktopNormalForm({ onDone, initialSpotId = '', initialSpotName 
             }}
           />
         ),
-        false, vErr.gacha
+        false, vErr.gacha, '※表示されているのはすべて架空の商品です'
       )}
 
       <div style={{ display: 'grid', gridTemplateColumns: '1fr 1fr', gap: 16 }}>
@@ -854,7 +866,7 @@ export function DesktopNormalForm({ onDone, initialSpotId = '', initialSpotName 
             compactBottom
             onSelect={(id, name) => { set({ spotId: id, spotName: name }); setVErr(e => ({ ...e, spot: undefined })); }} />
         ),
-        !hasGacha, vErr.spot
+        !hasGacha, vErr.spot, '※表示されているのはすべて架空の店舗です'
       )}
 
       {sec('写真（任意）',

@@ -496,7 +496,7 @@ export default function MapPage() {
     const map = new mapboxgl.Map({
       container: containerRef.current,
       style: 'mapbox://styles/mapbox/streets-v12',
-      center: [MAP_DEFAULT_CENTER.lng, MAP_DEFAULT_CENTER.lat], // 位置情報が取れないときの初期地点（大阪・梅田周辺）
+      center: [MAP_DEFAULT_CENTER.lng, MAP_DEFAULT_CENTER.lat], // 位置情報が取れないときの初期地点（東京・東京駅周辺）
       zoom: 14, language: 'ja',
     });
     mapRef.current = map;
@@ -775,6 +775,11 @@ export default function MapPage() {
               </div>
             )}
           </div>
+
+          {/* フィルター下の注意書き（架空データ） */}
+          <p className="px-4 pt-1 text-[11px] md:text-xs" style={{ color: '#DC2626', fontWeight: 600, lineHeight: 1.3 }}>
+            <span className="hidden md:inline">※</span>表示されている商品、店舗はすべて架空のものです
+          </p>
         </div>
       </div>
 

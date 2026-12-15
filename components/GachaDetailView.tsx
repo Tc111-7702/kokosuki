@@ -413,18 +413,23 @@ export function GachaDetailView({ gachaId, onClose }: { gachaId: string; onClose
   const isComingSoon = gacha.status === 'coming_soon';
 
   const tags = (
-    <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap' }}>
-      <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 20,
-        background: statusColor, color: '#fff' }}>
-        {STATUS_LABEL[gacha.status] ?? gacha.status}
+    <div style={{ display: 'flex', flexDirection: isMobile ? 'column' : 'row', alignItems: isMobile ? 'flex-start' : 'center', flexWrap: isMobile ? 'nowrap' : 'wrap', gap: isMobile ? 6 : 10, minWidth: 0 }}>
+      <div style={{ display: 'flex', gap: 6, flexWrap: 'wrap', flexShrink: 0 }}>
+        <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 20,
+          background: statusColor, color: '#fff' }}>
+          {STATUS_LABEL[gacha.status] ?? gacha.status}
+        </span>
+        <span style={{
+          fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 20,
+          background: '#E5E7EB', color: '#1A1A1A',
+        }}>
+          ガチャ
+        </span>
+        {gacha.isReissue && <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 20, background: '#FEF3C7', color: '#D97706' }}>再販</span>}
+      </div>
+      <span style={{ color: '#DC2626', fontSize: isMobile ? 11 : 12, fontWeight: 600, lineHeight: 1.3, minWidth: 0 }}>
+        {isMobile ? '表示されている商品、店舗はすべて架空のものです' : '※表示されている商品、店舗はすべて架空のものです'}
       </span>
-      <span style={{
-        fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 20,
-        background: '#E5E7EB', color: '#1A1A1A',
-      }}>
-        ガチャ
-      </span>
-      {gacha.isReissue && <span style={{ fontSize: 11, fontWeight: 700, padding: '3px 10px', borderRadius: 20, background: '#FEF3C7', color: '#D97706' }}>再販</span>}
     </div>
   );
 

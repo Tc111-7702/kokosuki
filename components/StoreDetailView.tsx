@@ -550,6 +550,12 @@ export function StoreDetailView({
                 )}
               </div>
             </div>
+            {/* 架空データの注意書き（フィルターボタンの下） */}
+            <div style={{ padding: '0 16px 8px' }}>
+              <span style={{ color: '#DC2626', fontSize: 11, fontWeight: 600, lineHeight: 1.3 }}>
+                表示されている商品、店舗はすべて架空のものです
+              </span>
+            </div>
           </>
         ) : (
           <>
@@ -598,6 +604,12 @@ export function StoreDetailView({
                   <Navigation size={14} />経路
                 </button>
               </div>
+            </div>
+            {/* 架空データの注意書き（店舗名の下） */}
+            <div style={{ padding: '0 16px 12px' }}>
+              <span style={{ color: '#DC2626', fontSize: 12, fontWeight: 600, lineHeight: 1.3 }}>
+                ※表示されている商品、店舗はすべて架空のものです
+              </span>
             </div>
           </>
         )}

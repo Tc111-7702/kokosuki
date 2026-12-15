@@ -287,6 +287,10 @@ export default function SpotDetailSheet({
             <p className="text-[12px] font-semibold mt-1" style={{ color: '#0891b2' }}>
               現在地から {distText}
             </p>
+            {/* 架空データの注意書き（距離の直下） */}
+            <p className="mt-1" style={{ color: '#DC2626', fontSize: isMobile ? 11 : 12, fontWeight: 600, lineHeight: 1.3 }}>
+              {isMobile ? '表示されている商品、店舗はすべて架空のものです' : '※表示されている商品、店舗はすべて架空のものです'}
+            </p>
           </div>
           <button onClick={onClose} className="p-1 flex-shrink-0">
             <X size={22} color="#555" />

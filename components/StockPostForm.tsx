@@ -46,7 +46,7 @@ const ACCENT = '#60A5FA';
 
 // ─── ステップヘッダー ──────────────────────────────────────────────────
 
-function StepHeader({ step }: { step: Step }) {
+function StepHeader({ step, notice }: { step: Step; notice?: string }) {
   const idx   = STEPS.indexOf(step);
   const total = STEPS.length;
   const isDark = useSyncExternalStore(
@@ -57,10 +57,15 @@ function StepHeader({ step }: { step: Step }) {
   const stepTitleColor = isDark ? '#FFFFFF' : '#1A1A1A';
   return (
     <div style={{ marginBottom: 20 }}>
-      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: 8 }}>
+      <div style={{ display: 'flex', alignItems: 'center', gap: 8, marginBottom: notice ? 4 : 8 }}>
         <span style={{ fontSize: 15, fontWeight: 700, color: stepTitleColor }}>{STEP_LABELS[step]}</span>
         <span style={{ marginLeft: 'auto', fontSize: 12, color: '#AAA' }}>{idx + 1} / {total}</span>
       </div>
+      {notice && (
+        <p style={{ margin: '0 0 8px', color: '#DC2626', fontSize: 12, fontWeight: 600, lineHeight: 1.3 }}>
+          {notice}
+        </p>
+      )}
       <div style={{ height: 4, background: '#F0EDDF', borderRadius: 99 }}>
         <div style={{
           height: '100%', width: `${((idx + 1) / total) * 100}%`,
@@ -201,8 +206,8 @@ function GachaSearch({ onSelect, onClear, onResolvingChange, initialValue = '', 
           >
             <div style={{ maxHeight: 280, overflowY: 'auto' }}>
               <div className="search-suggest-section" style={{ fontSize: isMobile ? 10 : 12 }}>ガチャ・IP</div>
-              {suggestions.map((s) => (
-                <button key={`${s.type}-${s.label}`} onMouseDown={e => { e.preventDefault(); handleSelect(s.label); }}
+              {suggestions.map((s, i) => (
+                <button key={`${s.type}-${s.id ?? s.label}-${i}`} onMouseDown={e => { e.preventDefault(); handleSelect(s.label); }}
                   className="search-suggest-item flex items-center justify-between"
                   style={{ padding: isMobile ? '8px 12px' : '10px 14px' }}>
                   <span
@@ -311,26 +316,33 @@ export function DesktopStockForm({ onDone, initialSpotId = '', initialSpotName =
     }
   };
 
-  const sec = (title: string, content: React.ReactNode, dim = false, errMsg?: string) => (
-    <section style={{
-      background: isDark ? '#0a0a0a' : 'white',
-      borderRadius: 16,
-      padding: '20px 24px',
-      boxShadow: isDark ? 'none' : (errMsg ? '0 0 0 2px #EF444488' : '0 1px 6px rgba(0,0,0,0.05)'),
-      border: isDark ? '1px solid #262626' : 'none',
-      opacity: dim ? 0.4 : 1,
-      pointerEvents: dim ? 'none' : 'auto',
-      transition: 'opacity 0.2s, box-shadow 0.2s',
-    }}>
-      <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: 14 }}>
-        <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: sectionTitleColor(errMsg), textTransform: 'uppercase', letterSpacing: 0.8 }}>
-          {title}
-        </p>
-        {errMsg && <span style={{ fontSize: 13, color: '#EF4444', fontWeight: 600 }}>⚠ {errMsg}</span>}
-      </div>
-      {content}
-    </section>
-  );
+  const sec = (title: string, content: React.ReactNode, dim = false, errMsg?: string, notice?: string) => {
+    // 注意書き（ポートフォリオ用の架空データ注記）。この sec はデスクトップ専用フォーム内のためそのまま表示。
+    const showNotice = !!notice;
+    return (
+      <section style={{
+        background: isDark ? '#0a0a0a' : 'white',
+        borderRadius: 16,
+        padding: '20px 24px',
+        boxShadow: isDark ? 'none' : (errMsg ? '0 0 0 2px #EF444488' : '0 1px 6px rgba(0,0,0,0.05)'),
+        border: isDark ? '1px solid #262626' : 'none',
+        opacity: dim ? 0.4 : 1,
+        pointerEvents: dim ? 'none' : 'auto',
+        transition: 'opacity 0.2s, box-shadow 0.2s',
+      }}>
+        <div style={{ display: 'flex', alignItems: 'center', justifyContent: 'space-between', marginBottom: showNotice ? 4 : 14 }}>
+          <p style={{ margin: 0, fontSize: 14, fontWeight: 700, color: sectionTitleColor(errMsg), textTransform: 'uppercase', letterSpacing: 0.8 }}>
+            {title}
+          </p>
+          {errMsg && <span style={{ fontSize: 13, color: '#EF4444', fontWeight: 600 }}>⚠ {errMsg}</span>}
+        </div>
+        {showNotice && (
+          <p style={{ margin: '0 0 14px', color: '#DC2626', fontSize: 12, fontWeight: 600, lineHeight: 1.3 }}>{notice}</p>
+        )}
+        {content}
+      </section>
+    );
+  };
 
   return (
     <div style={{
@@ -375,7 +387,7 @@ export function DesktopStockForm({ onDone, initialSpotId = '', initialSpotName =
             }}
           />
         ),
-        false, vErr.gacha
+        false, vErr.gacha, '※表示されているのはすべて架空の商品です'
       )}
 
       {sec('お店を選ぶ',
@@ -398,7 +410,7 @@ export function DesktopStockForm({ onDone, initialSpotId = '', initialSpotName =
         ) : (
           <p style={{ margin: 0, fontSize: 15, color: isDark ? '#737373' : '#CCC' }}>先にガチャを選んでください</p>
         ),
-        !hasGacha, vErr.spot
+        !hasGacha, vErr.spot, '※表示されているのはすべて架空の店舗です'
       )}
 
       {sec('在庫状況',
@@ -569,7 +581,7 @@ export function StockPostForm({ onDone, onExit, initialSpotId = '', initialSpotN
 
       {step === 'gacha' && card(
         <>
-          <StepHeader step="gacha" />
+          <StepHeader step="gacha" notice="表示されているのはすべて架空の商品です" />
           {initialSpotId ? (
             <>
               <SpotGachaPicker spotId={initialSpotId} filterGachaIds={initialFilterGachaIds} initialQuery={initialSearch}
@@ -604,7 +616,7 @@ export function StockPostForm({ onDone, onExit, initialSpotId = '', initialSpotN
 
       {step === 'spot' && card(
         <>
-          <StepHeader step="spot" />
+          <StepHeader step="spot" notice="表示されているのはすべて架空の店舗です" />
           {spotId ? (
             <div style={{
               display: 'flex', alignItems: 'center', gap: 10, padding: '12px 14px',

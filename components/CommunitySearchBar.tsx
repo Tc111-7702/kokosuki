@@ -77,6 +77,7 @@ export function CommunitySearchBar({
   const showDrop = focused && (gachaSug.length > 0 || userSug.length > 0);
 
   return (
+    <div className="min-w-0">
     <div className="relative flex items-center gap-1.5 min-w-0">
       {searchActive && (
         <button
@@ -154,6 +155,13 @@ export function CommunitySearchBar({
           )}
         </div>
       )}
+    </div>
+    <p
+      className="community-fictional-notice text-[11px] lg:text-xs"
+      style={{ color: '#DC2626', fontWeight: 600, lineHeight: 1.3, marginTop: 4, paddingLeft: 12 }}
+    >
+      <span className="hidden lg:inline">※</span>表示されている商品、店舗はすべて架空のものです
+    </p>
     </div>
   );
 }

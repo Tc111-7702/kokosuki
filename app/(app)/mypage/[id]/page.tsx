@@ -209,12 +209,17 @@ export default function ProfilePage() {
           </div>
         ))}
       </div>
+      {/* 架空データの注意書き（統計の下） */}
+      <p className="mt-3" style={{ color: '#DC2626', fontSize: 11, fontWeight: 600, lineHeight: 1.3 }}>
+        表示されている商品、店舗はすべて架空のものです
+      </p>
     </div>
   );
 
   // デスクトップ: 高さを詰めたコンパクトレイアウト（名前の右に一言・お気に入りIP、統計は右端）
   const ProfileBlockDesktop = (
-    <div className="bg-white px-5 pt-3 pb-3 flex-shrink-0 flex items-center gap-3" style={{ borderBottom: '1.5px solid #EDE9D8' }}>
+    <div className="bg-white px-5 pt-3 pb-3 flex-shrink-0" style={{ borderBottom: '1.5px solid #EDE9D8' }}>
+      <div className="flex items-center gap-3">
       <Avatar user={{ name: summary?.name ?? '?', image: summary?.avatarUrl ?? null }} size={48} />
       <div className="flex-1 min-w-0">
         <div className="flex items-baseline gap-2 min-w-0">
@@ -242,6 +247,11 @@ export default function ProfilePage() {
           </div>
         ))}
       </div>
+      </div>
+      {/* 架空データの注意書き（統計の下） */}
+      <p className="mt-2" style={{ color: '#DC2626', fontSize: 12, fontWeight: 600, lineHeight: 1.3 }}>
+        ※表示されている商品、店舗はすべて架空のものです
+      </p>
     </div>
   );
 
